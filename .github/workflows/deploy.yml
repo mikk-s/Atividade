@@ -1,0 +1,26 @@
+name: Deploy via FTP
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  web-deploy:
+    name: FTP Deploy
+    runs-on: ubuntu-latest
+
+    env:
+      ACTIONS_ALLOW_USE_UNSECURE_NODE_VERSION: true
+
+    steps:
+    - name: 🚚 Pegando o código mais recente
+      uses: actions/checkout@v4
+
+    - name: 🚀 Sincronizando arquivos via FTP
+      uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+      with:
+        server: "${{secrets.server}}"
+        username: "${{secrets.user}}"
+        password: "${{ secrets.pass}}"
+        server-dir: htdocs/
+        dangerous-clean-slate: false
